@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="1352 Exclusive Lifestyle & Shisanyama - Premium dining, braai experiences, events venue in Nkomazi, Mzinti. The Place To Be for luxury lifestyle and entertainment.">
+    <meta name="keywords" content="restaurant in Nkomazi, best shisanyama, braai venue, events venue, premium dining, Mzinti restaurant, 1352 lifestyle">
+    <meta name="author" content="1352 Exclusive Lifestyle">
+    <meta property="og:title" content="1352 Exclusive Lifestyle & Shisanyama - The Place To Be">
+    <meta property="og:description" content="Luxury dining, unforgettable vibes, premium lifestyle experiences.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200">
+    <title>1352 Exclusive Lifestyle & Shisanyama | The Place To Be</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #111111;
+            color: #F8F6F0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1fc5ca;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #C89B3C;
+            border-radius: 5px;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* Gallery hover effect */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #C89B3C, #E8D9B5);
+            color: #111111;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 12px 32px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(200, 155, 60, 0.3);
+        }
+        
+        .btn-outline {
+            border: 2px solid #C89B3C;
+            color: #C89B3C;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px 28px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            background: transparent;
+            cursor: pointer;
+        }
+        
+        .btn-outline:hover {
+            background: #C89B3C;
+            color: #111111;
+            transform: translateY(-2px);
+        }
+        
+        /* Modal lightbox */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(153, 144, 144, 0.95);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #C89B3C;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Category tab active */
+        .category-tab.active {
+            background: #C89B3C;
+            color: #000000;
+        }
+        
+        .category-tab:not(.active):hover {
+            background: rgba(200, 155, 60, 0.1);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+        
+        /* Navbar scroll effect */
+        .navbar-scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 0;
+        }
+        
+        /* Loading state */
+        .loading {
+            display: none;
+        }
+
+        .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-lg {
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+}
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5 bg-transparent">
+    <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+        <div class="flex items-center">
+            <h1 class="text-2xl md:text-3xl font-bold serif">
+                <span class="bg-gradient-to-r from-[#C89B3C] to-[#E8D9B5] bg-clip-text text-transparent">1352</span>
+            </h1>
+            <span class="ml-2 text-xs hidden md:inline text-[#C89B3C] font-semibold">EXCLUSIVE</span>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8">
+            <a href="#home" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">Home</a>
+            <a href="#about" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">About</a>
+            <a href="#menu" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">Menu</a>
+            <a href="#gallery" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">Gallery</a>
+            <a href="#events" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">Events</a>
+            <a href="#reviews" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">Reviews</a>
+            <a href="#contact" class="nav-link hover:text-[#C89B3C] transition-colors duration-300 text-sm uppercase tracking-wider">Contact</a>
+        </div>
+        
+        <a href="#reservation" class="hidden md:block btn-primary text-sm py-2 px-6">
+            Book Table
+        </a>
+        
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-black/95 backdrop-blur-md">
+        <div class="flex flex-col items-center py-8 space-y-4">
+            <a href="#home" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">Home</a>
+            <a href="#about" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">About</a>
+            <a href="#menu" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">Menu</a>
+            <a href="#gallery" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">Gallery</a>
+            <a href="#events" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">Events</a>
+            <a href="#reviews" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">Reviews</a>
+            <a href="#contact" class="mobile-nav-link hover:text-[#C89B3C] transition-colors text-lg">Contact</a>
+            <a href="#reservation" class="btn-primary mt-4">Book Table</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="images/lifestyle.jpg" alt="Venue" class="w-full h-full object-cover">
+        <!-- No overlay gradient -->
+         
+    </div>
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+    <div class="fade-in-up">
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold serif mb-4 text-shadow-lg">
+            1352 Exclusive Lifestyle
+        </h1>
+        <p class="text-2xl md:text-3xl text-[#C89B3C] mb-6 tracking-wide text-shadow">The Place To Be</p>
+        <p class="text-lg md:text-xl text-white mb-10 max-w-2xl mx-auto text-shadow">
+            Luxury dining, unforgettable vibes, premium lifestyle experiences.
+        </p>
+        <!-- buttons remain the same -->
+         <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="btn-primary">View Menu</a>
+                <a href="#reservation" class="btn-outline">Book Now</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-[#C89B3C]"></i>
+        </div>
+    </div>
+</div>
+            
+
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 bg-[#1a1a1a]">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <img src="images/lifestyle.jpg" alt="About venue" class="rounded-2xl shadow-2xl w-full">
+            </div>
+            
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl font-bold serif mb-6">Welcome to 1352</h2>
+                <div class="w-20 h-1 bg-[#C89B3C] mb-6"></div>
+                <p class="text-gray-300 leading-relaxed mb-6 text-lg">
+                    Where great food, vibrant culture, entertainment and relaxation meet. Perfect for family outings, 
+                    celebrations, private functions and premium dining experiences.
+                </p>
+                <p class="text-gray-300 leading-relaxed mb-8">
+                    Our venue combines the authentic braai experience with luxury amenities, creating an unforgettable 
+                    atmosphere for every guest. From our signature shisanyama platters to our VIP lounge, 
+                    we bring you the best of African hospitality.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-fire text-[#C89B3C] text-xl"></i>
+                        <span>Premium Braai</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-music text-[#C89B3C] text-xl"></i>
+                        <span>Live Entertainment</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-champagne-glasses text-[#C89B3C] text-xl"></i>
+                        <span>VIP Lounge</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section id="menu" class="py-20 bg-black">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Our Menu</h2>
+            <div class="w-20 h-1 bg-[#C89B3C] mx-auto mb-6"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto">Discover our signature dishes crafted with passion</p>
+        </div>
+        
+        <!-- Category Tabs -->
+        <div id="categoryTabs" class="flex flex-wrap justify-center gap-4 mb-12">
+            <!-- Dynamically populated -->
+        </div>
+        
+        <!-- Menu Items Grid -->
+        <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-20 bg-[#1a1a1a]">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Our Gallery</h2>
+            <div class="w-20 h-1 bg-[#C89B3C] mx-auto mb-6"></div>
+            <p class="text-gray-400">Experience the ambiance of 1352 Lifestyle</p>
+        </div>
+        
+        <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</section>
+
+<!-- Events Section -->
+<section id="events" class="py-20 bg-black">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Upcoming Events</h2>
+            <div class="w-20 h-1 bg-[#C89B3C] mx-auto mb-6"></div>
+            <p class="text-gray-400">Join us for unforgettable experiences</p>
+        </div>
+        
+        <div id="eventsGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</section>
+
+<!-- Reviews Section -->
+<section id="reviews" class="py-20 bg-[#1a1a1a]">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Guest Reviews</h2>
+            <div class="w-20 h-1 bg-[#C89B3C] mx-auto mb-6"></div>
+        </div>
+        
+        <div id="reviewsCarousel" class="max-w-4xl mx-auto">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</section>
+
+<!-- Contact & Reservation Section -->
+<section id="contact" class="py-20 bg-black">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold serif mb-4">Contact Us</h2>
+            <div class="w-20 h-1 bg-[#C89B3C] mx-auto mb-6"></div>
+        </div>
+        
+        <div id="reservation" class="grid lg:grid-cols-2 gap-12">
+            <div class="reveal">
+                <h3 class="text-2xl font-bold serif mb-6">Reservation Inquiry</h3>
+                <form id="reservationForm" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Full Name" required class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white">
+                        <input type="tel" placeholder="Phone Number" required class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white">
+                    </div>
+                    <input type="email" placeholder="Email" required class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="number" placeholder="Number of Guests" required class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white">
+                        <input type="date" required class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white">
+                    </div>
+                    <input type="time" required class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white">
+                    <textarea rows="4" placeholder="Special Requests / Message" class="w-full px-4 py-3 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:border-[#C89B3C] outline-none text-white"></textarea>
+                    <button type="submit" class="btn-primary w-full">Submit Reservation</button>
+                    <div id="formMessage" class="text-green-500 text-center hidden"></div>
+                </form>
+            </div>
+            
+            <div class="reveal space-y-6">
+                <div>
+                    <h3 class="text-2xl font-bold serif mb-4">Visit Us</h3>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt text-[#C89B3C] mr-3"></i>Nkomazi, Mzinti, Road R581/1, Mpumalanga, South Africa</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-phone text-[#C89B3C] mr-3"></i>+27 78 123 4567</p>
+                    <p class="text-gray-300 mb-2"><i class="fab fa-whatsapp text-[#C89B3C] mr-3"></i>+27 78 123 4567</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-envelope text-[#C89B3C] mr-3"></i>info@1352lifestyle.co.za</p>
+                    <p class="text-gray-300"><i class="fas fa-clock text-[#C89B3C] mr-3"></i>Mon-Sun: 09:00 - Late</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold serif mb-4">Follow Us</h3>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/1352exclusivelifestyle/" target="_blank" class="w-12 h-12 bg-[#1a1a1a] rounded-full flex items-center justify-center hover:bg-[#C89B3C] transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="w-12 h-12 bg-[#1a1a1a] rounded-full flex items-center justify-center hover:bg-[#C89B3C] transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="w-12 h-12 bg-[#1a1a1a] rounded-full flex items-center justify-center hover:bg-[#C89B3C] transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="rounded-xl overflow-hidden h-64">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3584.123456789012!2d31.987654321012!3d-25.567890123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDM0JzA0LjQiUyAzMcKwNTknMTUuNiJF!5e0!3m2!1sen!2sza!4v1234567890123!5m2!1sen!2sza" 
+                        width="100%" 
+                        height="100%" 
+                        style="border: 0" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-black border-t border-[#C89B3C]/20 py-12">
+    <div class="container mx-auto px-4 md:px-8">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h3 class="text-2xl font-bold serif bg-gradient-to-r from-[#C89B3C] to-[#E8D9B5] bg-clip-text text-transparent mb-4">1352</h3>
+                <p class="text-gray-400 text-sm">The Place To Be - Where luxury meets authentic African hospitality.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#home" class="hover:text-[#C89B3C]">Home</a></li>
+                    <li><a href="#about" class="hover:text-[#C89B3C]">About</a></li>
+                    <li><a href="#menu" class="hover:text-[#C89B3C]">Menu</a></li>
+                    <li><a href="#events" class="hover:text-[#C89B3C]">Events</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contact Info</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><i class="fas fa-phone mr-2"></i> +27 78 123 4567</li>
+                    <li><i class="fas fa-envelope mr-2"></i> info@1352lifestyle.co.za</li>
+                    <li><i class="fas fa-map-marker-alt mr-2"></i> Nkomazi, Mzinti</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Opening Hours</h4>
+                <p class="text-gray-400 text-sm">Mon-Sun: 09:00 - Late</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 1352 Exclusive Lifestyle & Shisanyama. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/27781234567" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-40">
+    <i class="fab fa-whatsapp text-2xl"></i>
+</a>
+
+<!-- Sticky Book Button Mobile -->
+<a href="#reservation" class="fixed bottom-6 left-6 bg-[#C89B3C] text-black px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all z-40 md:hidden">
+    Book Now
+</a>
+
+<!-- Modal Lightbox -->
+<div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <img id="modalImage" src="" alt="Gallery Image">
+</div>
+
+<script>
+    // ========== EDITABLE CONTENT ==========
+    // Restaurant owner can edit these arrays to update the website
+    
+    const menuData = {
+        categories: [
+            {
+                id: "braai",
+                name: "Braai Specials",
+                items: [
+                    { name: "Beef Steak Platter", description: "Grilled to perfection with secret spices", price: "R120", popular: true },
+                    { name: "Pork Ribs", description: "Slow-cooked with BBQ glaze", price: "R140", popular: true },
+                    { name: "Chicken Grill", description: "Peri-peri or lemon herb", price: "R95", popular: false },
+                    { name: "Lamb Chops", description: "Succulent chops with rosemary", price: "R180", popular: true },
+                    { name: "Boerewors Roll", description: "Traditional farmer's sausage", price: "R65", popular: false }
+                ]
+            },
+            {
+                id: "meals",
+                name: "Signature Meals",
+                items: [
+                    { name: "Shisanyama Platter", description: "Assorted meats for sharing", price: "R350", popular: true },
+                    { name: "Oxtail Stew", description: "Slow-cooked with vegetables", price: "R160", popular: false },
+                    { name: "Grilled Fish", description: "Fresh catch of the day", price: "R145", popular: false },
+                    { name: "Veggie Bowl", description: "Grilled vegetables with quinoa", price: "R85", popular: false }
+                ]
+            },
+            {
+                id: "sides",
+                name: "Sides & Starches",
+                items: [
+                    { name: "Pap & Chakalaka", description: "Traditional maize porridge with spicy relish", price: "R45", popular: true },
+                    { name: "Fries", description: "Crispy golden fries", price: "R35", popular: false },
+                    { name: "Coleslaw", description: "Fresh creamy coleslaw", price: "R30", popular: false },
+                    { name: "Garlic Bread", description: "Toasted with herb butter", price: "R25", popular: false }
+                ]
+            },
+            {
+                id: "drinks",
+                name: "Drinks",
+                items: [
+                    { name: "House Wine", description: "Red or white selection", price: "R45/glass", popular: false },
+                    { name: "Craft Beer", description: "Local craft selection", price: "R40", popular: true },
+                    { name: "Mojito", description: "Classic mint lime cocktail", price: "R65", popular: false },
+                    { name: "Soft Drinks", description: "Coke, Fanta, Sprite", price: "R20", popular: false }
+                ]
+            },
+            {
+                id: "desserts",
+                name: "Desserts",
+                items: [
+                    { name: "Malva Pudding", description: "Warm apricot pudding with custard", price: "R55", popular: true },
+                    { name: "Chocolate Brownie", description: "With vanilla ice cream", price: "R50", popular: false }
+                ]
+            }
+        ]
+    };
+    
+    const reviewsData = [
+        { id: 1, name: "John Dlamini", review: "Absolutely amazing! The best shisanyama experience in Mpumalanga. The atmosphere is unmatched!", rating: 5, date: "January 2024" },
+        { id: 2, name: "Sarah Nkosi", review: "Perfect venue for celebrations. Great food, excellent service, and beautiful outdoor setting.", rating: 5, date: "January 2024" },
+        { id: 3, name: "Michael Ferreira", review: "The steak platter is incredible! Will definitely be back with friends.", rating: 4, date: "December 2023" },
+        { id: 4, name: "Thando Mbeki", review: "Luxury vibes and authentic braai experience. Highly recommended!", rating: 5, date: "January 2024" }
+    ];
+    
+    const eventsData = [
+        { id: 1, title: "Live Music Night", date: "Every Friday", description: "Local artists performing acoustic sets", price: "Free Entry", image: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=400&h=300&fit=crop" },
+        { id: 2, title: "Birthday Packages", date: "Book Any Day", description: "Customized party packages with catering", price: "From R1500", image: "https://images.unsplash.com/photo-1464349153735-7db50ed83cbe?w=400&h=300&fit=crop" },
+        { id: 3, title: "Weekend Braai Specials", date: "Sat & Sun", description: "Special meat platters and drink deals", price: "Various", image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop" },
+        { id: 4, title: "Corporate Events", date: "Mon-Fri", description: "Team building and corporate functions", price: "Quote Based", image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=400&h=300&fit=crop" }
+    ];
+    
+    const galleryImages = [
+    { id: 1, src: "images/outdoorDining.jpg", alt: "Outdoor dining area" },
+    { id: 2, src: "images/meat.jpg", alt: "Restaurant interior" },
+    { id: 3, src: "images/outsideswall.jpg", alt: "Food platter" },
+    { id: 4, src: "images/outside.jpg", alt: "Night ambiance" },
+    { id: 5, src: "images/shisanyama.jpg", alt: "VIP lounge" },
+    { id: 6, src: "images/plate.jpg", alt: "Event setup" }
+];
+    
+    // ========== DYNAMIC RENDERING FUNCTIONS ==========
+    
+    let currentCategory = "braai";
+    let currentReviewIndex = 0;
+    let reviewInterval;
+    
+    // Render menu
+    function renderMenu() {
+        const categoryTabs = document.getElementById('categoryTabs');
+        const menuGrid = document.getElementById('menuGrid');
+        
+        // Render tabs
+        categoryTabs.innerHTML = menuData.categories.map(cat => `
+            <button class="category-tab px-6 py-2 rounded-full transition-all duration-300 uppercase text-sm font-semibold border border-[#C89B3C] text-[#C89B3C] hover:bg-[#C89B3C]/10 ${currentCategory === cat.id ? 'active bg-[#C89B3C] text-black' : ''}" data-category="${cat.id}">
+                ${cat.name}
+            </button>
+        `).join('');
+        
+        // Render items for active category
+        const activeCategoryData = menuData.categories.find(cat => cat.id === currentCategory);
+        if (activeCategoryData) {
+            menuGrid.innerHTML = activeCategoryData.items.map(item => `
+                <div class="bg-[#1a1a1a] rounded-xl p-6 hover:transform hover:scale-105 transition-all duration-300 border border-gray-800 reveal">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-xl font-bold serif">${item.name}</h3>
+                        <span class="text-[#C89B3C] font-bold text-lg">${item.price}</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-3">${item.description}</p>
+                    ${item.popular ? '<span class="inline-block bg-[#C89B3C]/20 text-[#C89B3C] text-xs px-3 py-1 rounded-full">Popular</span>' : ''}
+                </div>
+            `).join('');
+        }
+        
+        // Add event listeners to tabs
+        document.querySelectorAll('.category-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCategory = btn.dataset.category;
+                renderMenu();
+            });
+        });
+    }
+    
+    // Render gallery
+    function renderGallery() {
+        const galleryGrid = document.getElementById('galleryGrid');
+        galleryGrid.innerHTML = galleryImages.map(img => `
+            <div class="gallery-item cursor-pointer" data-src="${img.src}">
+                <img src="${img.src}" alt="${img.alt}" class="w-full h-64 object-cover rounded-xl">
+            </div>
+        `).join('');
+        
+        // Add click handlers for gallery
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.dataset.src;
+                const modal = document.getElementById('imageModal');
+                const modalImg = document.getElementById('modalImage');
+                modalImg.src = imgSrc;
+                modal.classList.add('active');
+            });
+        });
+    }
+    
+    // Render events
+    function renderEvents() {
+        const eventsGrid = document.getElementById('eventsGrid');
+        eventsGrid.innerHTML = eventsData.map(event => `
+            <div class="bg-[#1a1a1a] rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300 reveal">
+                <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold serif mb-2">${event.title}</h3>
+                    <p class="text-[#C89B3C] text-sm mb-2"><i class="far fa-calendar-alt mr-2"></i>${event.date}</p>
+                    <p class="text-gray-400 text-sm mb-3">${event.description}</p>
+                    <p class="text-[#C89B3C] font-semibold">${event.price}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // Render reviews carousel
+    function renderReviews() {
+        const reviewsContainer = document.getElementById('reviewsCarousel');
+        const review = reviewsData[currentReviewIndex];
+        
+        reviewsContainer.innerHTML = `
+            <div class="bg-black rounded-2xl p-8 text-center reveal">
+                <div class="flex justify-center mb-4">
+                    ${Array(review.rating).fill().map(() => '<i class="fas fa-star text-[#C89B3C] text-2xl mx-1"></i>').join('')}
+                </div>
+                <p class="text-xl italic mb-6">"${review.review}"</p>
+                <h4 class="font-bold text-lg">${review.name}</h4>
+                <p class="text-gray-500 text-sm">${review.date}</p>
+            </div>
+            <div class="flex justify-center mt-6 gap-2">
+                ${reviewsData.map((_, idx) => `
+                    <button class="review-dot w-2 h-2 rounded-full transition-all duration-300 ${idx === currentReviewIndex ? 'w-8 bg-[#C89B3C]' : 'bg-gray-600'}" data-index="${idx}"></button>
+                `).join('')}
+            </div>
+        `;
+        
+        // Add dot click handlers
+        document.querySelectorAll('.review-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentReviewIndex = parseInt(dot.dataset.index);
+                renderReviews();
+                resetReviewInterval();
+            });
+        });
+    }
+    
+    function startReviewInterval() {
+        reviewInterval = setInterval(() => {
+            currentReviewIndex = (currentReviewIndex + 1) % reviewsData.length;
+            renderReviews();
+        }, 5000);
+    }
+    
+    function resetReviewInterval() {
+        clearInterval(reviewInterval);
+        startReviewInterval();
+    }
+    
+    // Scroll reveal
+    function handleScrollReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(element => {
+            const windowHeight = window.innerHeight;
+            const revealTop = element.getBoundingClientRect().top;
+            const revealPoint = 150;
+            
+            if (revealTop < windowHeight - revealPoint) {
+                element.classList.add('active');
+            }
+        });
+    }
+    
+    // Navbar scroll effect
+    function handleNavbarScroll() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    }
+    
+    // Mobile menu
+    function initMobileMenu() {
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isMenuOpen = false;
+        
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.innerHTML = isMenuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                isMenuOpen = false;
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    }
+    
+    // Form submission
+    function initForm() {
+        const form = document.getElementById('reservationForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formMessage.textContent = "Thank you! We'll contact you shortly to confirm your reservation.";
+            formMessage.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+    }
+    
+    // Modal close
+    function initModal() {
+        const modal = document.getElementById('imageModal');
+        const closeBtn = document.querySelector('.close-modal');
+        
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    }
+    
+    // Smooth scroll for anchor links
+    function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    }
+    
+    // Initialize everything
+    function init() {
+        renderMenu();
+        renderGallery();
+        renderEvents();
+        renderReviews();
+        startReviewInterval();
+        initMobileMenu();
+        initForm();
+        initModal();
+        initSmoothScroll();
+        
+        window.addEventListener('scroll', () => {
+            handleScrollReveal();
+            handleNavbarScroll();
+        });
+        
+        handleScrollReveal();
+        handleNavbarScroll();
+        
+        // Add reveal class to elements
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 150) {
+                el.classList.add('active');
+            }
+        });
+    }
+    
+    // Start the app
+    init();
+</script>
+
+<!-- Admin Instructions in Console -->
+<script>
+    console.log('%c✨ 1352 Exclusive Lifestyle - Admin Panel ✨', 'color: #C89B3C; font-size: 18px; font-weight: bold;');
+    console.log('%c📝 HOW TO EDIT CONTENT:', 'color: #E8D9B5; font-size: 14px;');
+    console.log('%c1. Open this file in any text editor', 'color: #F8F6F0;');
+    console.log('%c2. Find the "EDITABLE CONTENT" section in the script', 'color: #F8F6F0;');
+    console.log('%c3. Edit these arrays:', 'color: #F8F6F0;');
+    console.log('   - menuData (menu items, prices, descriptions)');
+    console.log('   - reviewsData (customer reviews)');
+    console.log('   - eventsData (upcoming events)');
+    console.log('   - galleryImages (gallery pictures)');
+    console.log('%c4. Save the file and refresh the page', 'color: #F8F6F0;');
+    console.log('%c💡 For quick editing, search for "EDITABLE CONTENT" in the code', 'color: #C89B3C;');
+</script>
+
+</body>
+</html>
